@@ -21,3 +21,4 @@
 - 東京コンソールが制限されていたため、コンソール構築を飛ばしてTerraformで作成
 - CloudFrontドメイン: d2p37hg0ir1q7p.cloudfront.net
 - 検証: CloudFront経由はHTTP/2 200、S3直接アクセスは403 Forbidden
+- terraform destroy で6リソース削除まで確認
