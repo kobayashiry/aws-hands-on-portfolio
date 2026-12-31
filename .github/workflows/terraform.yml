@@ -1,0 +1,36 @@
+name: Terraform CI
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::570274960014:role/hands-on-github-actions
+          aws-region: ap-northeast-1
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Format check
+        run: terraform fmt -check -recursive
+
+      - name: Validate all builds
+        run: |
+          for dir in phase-0-account-foundation build-1-static-site build-2-vpc-alb-ec2 build-3-serverless-api build-4-monitoring build-5-ecs-fargate build-6-cicd; do
+            echo "== $dir =="
+            terraform -chdir="$dir/terraform" init -backend=false -input=false > /dev/null
+            terraform -chdir="$dir/terraform" validate
+          done
