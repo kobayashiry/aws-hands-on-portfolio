@@ -46,6 +46,17 @@ export const handler = async (event) => {
       return json(200, result.Item);
     }
 
+    if (method === "PUT" && id) {
+      const input = JSON.parse(event.body ?? "{}");
+      const item = {
+        id,
+        name: input.name ?? "unnamed",
+        createdAt: new Date().toISOString(),
+      };
+      await doc.send(new PutCommand({ TableName: TABLE, Item: item }));
+      return json(200, item);
+    }
+
     if (method === "DELETE" && id) {
       await doc.send(new DeleteCommand({ TableName: TABLE, Key: { id } }));
       return json(200, { deleted: id });

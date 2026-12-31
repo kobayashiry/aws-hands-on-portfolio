@@ -125,6 +125,12 @@ resource "aws_apigatewayv2_route" "delete_item" {
   target    = "integrations/${aws_apigatewayv2_integration.lambda.id}"
 }
 
+resource "aws_apigatewayv2_route" "put_item" {
+  api_id    = aws_apigatewayv2_api.api.id
+  route_key = "PUT /items/{id}"
+  target    = "integrations/${aws_apigatewayv2_integration.lambda.id}"
+}
+
 resource "aws_apigatewayv2_stage" "default" {
   api_id      = aws_apigatewayv2_api.api.id
   name        = "$default"

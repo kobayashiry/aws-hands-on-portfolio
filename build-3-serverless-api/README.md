@@ -18,3 +18,9 @@
 - Terraformで13リソース作成
 - POSTで作成、GET一覧・個別取得、DELETE後に一覧が空になるまで確認
 - 認証なし公開APIのため検証後にdestroy
+
+## 追加変更（2026-12-31）
+
+- コード読解のうえ、PUT /items/{id}（更新）を自分で追加
+- ルート追加とLambdaのPUT処理を書き、applyしてbefore→afterの更新を確認
+- 検証後にdestroy
