@@ -7,3 +7,4 @@ crash.log
 *.pem
 .env
 .DS_Store
+*.zip
